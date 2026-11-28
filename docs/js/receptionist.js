@@ -107,7 +107,7 @@
           '<textarea rows="1" placeholder="Type your message…" aria-label="Your message"></textarea>' +
           '<button type="submit" class="bp-rcp-send" aria-label="Send">' + sendIcon() + '</button>' +
         '</form>' +
-        '<p class="bp-rcp-note">AI assistant (Claude, by Anthropic). Replies may be imperfect. We don\'t save chats unless you ask us to contact you. <a href="privacy.html">Privacy</a> · Email hello@blue-plumeria.com anytime.</p>' +
+        '<p class="bp-rcp-note">AI assistant (Claude, by Anthropic). Replies may be imperfect. If you ask us to contact you, we save your details and this conversation. <a href="privacy.html">Privacy</a> · Email hello@blue-plumeria.com anytime.</p>' +
       '</div>' +
     '</section>';
   document.body.appendChild(root);
