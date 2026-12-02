@@ -22,7 +22,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="css/style.css?coastal-hero=2">
+  <link rel="stylesheet" href="css/style.css">
   <link rel="preconnect" href="https://cdn.snipcart.com">
   <noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
@@ -58,19 +58,12 @@
   <main id="main-content">
 
   <!-- ── Hero ── -->
-  <section class="hero" aria-labelledby="hero-title">
-    <picture class="hero-image" aria-hidden="true">
-      <source media="(max-width: 680px)" srcset="images/coastal-hero-mobile.webp">
-      <img src="images/coastal-hero.webp" alt="" fetchpriority="high">
-    </picture>
-    <video class="hero-video" data-src="images/coastal-hero-loop.mp4" aria-hidden="true" muted loop playsinline preload="none"></video>
-    <div class="container hero-content">
+  <section class="hero">
+    <div class="container">
+      <img src="images/hero-logo.png" alt="Blue Plumeria" class="hero-logo">
       <p class="hero-tagline">Studio Editions</p>
-      <h1 id="hero-title">Blue Plumeria</h1>
-      <p class="hero-description">Handcrafted jewelry with the colors of the coast.</p>
       <a href="shop.html" class="btn btn-primary">Shop the Studio</a>
     </div>
-    <button type="button" class="hero-motion" hidden>Pause motion</button>
   </section>
 
   <!-- ── About Teaser ── -->
@@ -140,7 +133,6 @@
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "38a6ebb3dcc84f76a18885ecca1cf73b"}'></script>
   <!-- End Cloudflare Web Analytics -->
   <script src="js/main.js"></script>
-  <script src="js/hero-motion.js" defer></script>
   <!-- AI receptionist (floating studio assistant) -->
   <script src="js/receptionist.js" defer></script>
 </body>
