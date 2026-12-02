@@ -356,80 +356,40 @@ p { text-wrap: pretty; }
 .hamburger.active span:nth-child(2) { opacity: 0; }
 .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(4px, -5px); }
 
-/* ── Hero — cinematic golden hour over the sea ──
-   Layers (back → front): dusk sky, setting sun, slow light rays, three
-   drifting wave bands, sun-glitter on the water, plumeria on the breeze,
-   then the content. All decorative layers live in .hero-scene (aria-hidden). */
+/* ── Hero — sea breeze at golden hour ──
+   Layers (back → front): the photo, the looping film (fades in once it plays),
+   a shade that keeps text readable, plumeria on the breeze, then the content.
+   All decorative layers live in .hero-scene (aria-hidden). */
 .hero {
   position: relative;
   overflow: hidden;
   isolation: isolate;
   display: grid;
-  align-items: start;
+  align-items: center;
+  justify-items: start;
   text-align: center;
   min-height: clamp(600px, calc(100svh - var(--header-height) - var(--nav-height)), 960px);
-  padding: clamp(2.5rem, 6vh, 4.5rem) 2rem 0;
-  background: linear-gradient(180deg,
-    #18222F 0%, #263A50 24%, #47617A 44%, #8E8F93 56%,
-    #D7A777 64%, #F1C88E 69%, #F6DDB0 72%);
+  padding: 3rem clamp(1.5rem, 6vw, 6rem) 4rem;
+  background: #1E2B33;
   color: var(--paper);
 }
 .hero-scene { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-
-.hero-sun {
+.hero-photo,
+.hero-film {
   position: absolute;
-  left: 50%; top: 65%;
-  width: min(54vmin, 520px); aspect-ratio: 1;
-  translate: -50% -50%;
-  border-radius: 50%;
-  background: radial-gradient(circle,
-    #FFF8E6 0%, #FFE7B0 14%, rgba(255,205,130,0.75) 26%,
-    rgba(244,170,100,0.35) 45%, rgba(230,150,90,0) 70%);
-  animation: sun-breathe 9s ease-in-out infinite alternate;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: 70% 40%;
 }
-.hero-rays {
+.hero-film { opacity: 0; transition: opacity 1.2s var(--ease); }
+.hero-film.is-playing { opacity: 1; }
+.hero-shade {
   position: absolute;
-  left: 50%; top: 65%;
-  width: 180vmax; aspect-ratio: 1;
-  translate: -50% -50%;
-  background: repeating-conic-gradient(from 0deg,
-    rgba(255,232,190,0.10) 0deg 5deg, transparent 9deg 22deg);
-  -webkit-mask: radial-gradient(circle, #000 0%, transparent 34%);
-          mask: radial-gradient(circle, #000 0%, transparent 34%);
-  filter: blur(14px);
-  mix-blend-mode: screen;
-  animation: rays-turn 140s linear infinite;
-}
-.hero-sea {
-  position: absolute;
-  left: 0; bottom: 0;
-  width: 100%; height: 36%;
-}
-.hero-sea .wave { animation: wave-drift 60s linear infinite; }
-.hero-sea .wave-mid  { animation-duration: 40s; animation-direction: reverse; }
-.hero-sea .wave-near { animation-duration: 26s; }
-
-/* Path of light on the water, plus twinkling glints */
-.hero-glitter { position: absolute; inset: 0; }
-.hero-glitter::before {
-  content: "";
-  position: absolute;
-  left: 50%; top: 70%; bottom: 0;
-  width: min(34vw, 420px);
-  translate: -50% 0;
-  background: radial-gradient(50% 100% at 50% 0%, rgba(255,226,170,0.55), transparent 80%);
-  filter: blur(6px);
-  mix-blend-mode: screen;
-}
-.hero-glitter i {
-  position: absolute;
-  left: var(--x); top: var(--y);
-  width: 3px; height: 3px;
-  border-radius: 50%;
-  background: #FFF7E2;
-  box-shadow: 0 0 6px 2px rgba(255,230,170,0.85), 0 0 14px 4px rgba(255,210,140,0.35);
-  opacity: 0;
-  animation: glint 3.4s ease-in-out infinite var(--d);
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(12,22,30,0.62) 0%, rgba(12,22,30,0.38) 34%, rgba(12,22,30,0) 58%),
+    linear-gradient(0deg, rgba(12,22,30,0.35) 0%, rgba(12,22,30,0) 30%);
 }
 
 /* Plumeria carried across on the breeze */
@@ -443,17 +403,15 @@ p { text-wrap: pretty; }
 }
 
 /* Content */
-.hero-content { position: relative; }
-.hero-content::before { /* soft scrim so text holds contrast over the warm sky */
-  content: "";
-  position: absolute;
-  inset: -2rem -10%;
-  z-index: -1;
-  background: radial-gradient(closest-side, rgba(20,30,44,0.38), transparent);
+.hero-content {
+  position: relative;
+  width: min(520px, 46vw);
+  margin: 0;
+  padding: 0;
 }
 .hero .hero-logo {
   position: relative;
-  max-width: 560px;
+  max-width: 480px;
   width: 100%;
   margin: 0 auto 1.25rem;
   filter: drop-shadow(0 18px 40px rgba(10,16,24,0.45));
@@ -493,20 +451,6 @@ p { text-wrap: pretty; }
   animation: scroll-cue 2.6s ease-in-out infinite;
 }
 
-@keyframes sun-breathe {
-  from { scale: 1;    opacity: 0.88; }
-  to   { scale: 1.07; opacity: 1; }
-}
-@keyframes rays-turn { to { rotate: 360deg; } }
-@keyframes wave-drift {
-  0%   { transform: translate(0, 0); }
-  50%  { transform: translate(-720px, 5px); }
-  100% { transform: translate(-1440px, 0); }
-}
-@keyframes glint {
-  0%, 100% { opacity: 0; scale: 0.4; }
-  50%      { opacity: 1; scale: 1.2; }
-}
 @keyframes breeze {
   0%   { opacity: 0; transform: translate(0, 0) rotate(0deg); }
   8%   { opacity: 0.95; }
@@ -1162,8 +1106,14 @@ p { text-wrap: pretty; }
 
 @media (max-width: 768px) {
   .section-padding { padding: 4rem 0 4.5rem; }
-  .hero { padding: 3rem 1.5rem 0; }
-  .hero .hero-logo { max-width: 420px; }
+  /* Phone/tablet: her face up top, the words low over the sea and fabric */
+  .hero { align-items: end; justify-items: center; padding: 3rem 1.5rem 4.5rem; }
+  .hero-content { width: min(440px, 100%); }
+  .hero-photo, .hero-film { object-position: 72% 30%; }
+  .hero-shade {
+    background: linear-gradient(0deg, rgba(12,22,30,0.82) 0%, rgba(12,22,30,0.55) 42%, rgba(12,22,30,0) 68%);
+  }
+  .hero .hero-logo { max-width: 340px; }
 
   .hamburger { display: block; }
   .nav-links {
@@ -1206,8 +1156,8 @@ p { text-wrap: pretty; }
   .site-header .logo { height: 64px; }
   .container { padding: 0 1.4rem; }
   .section-padding { padding: 3rem 0 3.5rem; }
-  .hero { padding: 2.25rem 1.2rem 0; min-height: 560px; }
-  .hero .hero-logo { max-width: 320px; }
+  .hero { padding: 2.25rem 1.2rem 4.25rem; min-height: 640px; }
+  .hero .hero-logo { max-width: 260px; }
   .hero-petals .petal:nth-child(n+4) { display: none; }
   .product-grid { grid-template-columns: 1fr; gap: 2.5rem; }
   .materials-grid { grid-template-columns: 1fr; }
@@ -1221,9 +1171,9 @@ p { text-wrap: pretty; }
     transition-duration: 0.01ms !important;
   }
   .reveal { opacity: 1; transform: none; }
-  /* Hero holds a still golden-hour frame: no drift, no petals, no glints */
+  /* Hero holds the still photo: no film, no petals */
   .hero *, .hero *::before { animation: none !important; }
-  .hero-petals, .hero-glitter i, .hero-scroll { display: none; }
+  .hero-petals, .hero-scroll { display: none; }
 }
 
 /* ── Shop group headings (tier + collection) ── */

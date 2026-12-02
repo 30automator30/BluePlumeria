@@ -59,7 +59,7 @@
 
   <!-- ── Hero ── -->
   <section class="hero">
-    <!-- Golden-hour scene: sky, sun, rays, sea, glitter, drifting blossoms (decorative) -->
+    <!-- Golden-hour scene: sea-breeze film, light shade, drifting blossoms (decorative) -->
     <div class="hero-scene" aria-hidden="true">
       <svg width="0" height="0" style="position:absolute">
         <defs>
@@ -73,26 +73,13 @@
           </symbol>
         </defs>
       </svg>
-      <div class="hero-sun"></div>
-      <div class="hero-rays"></div>
-      <svg class="hero-sea" viewBox="0 0 1440 320" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="sea-far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8D2AE"/><stop offset=".5" stop-color="#A9BCCA"/><stop offset="1" stop-color="#6E8CA6"/></linearGradient>
-          <linearGradient id="sea-mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7C9AB2"/><stop offset="1" stop-color="#47617A"/></linearGradient>
-          <linearGradient id="sea-near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5B7790"/><stop offset="1" stop-color="#22313F"/></linearGradient>
-          <path id="wave" d="M0 40 C 120 10, 240 10, 360 40 S 600 70, 720 40 S 960 10, 1080 40 S 1320 70, 1440 40 S 1680 10, 1800 40 S 2040 70, 2160 40 S 2400 10, 2520 40 S 2760 70, 2880 40 V 320 H 0 Z"/>
-        </defs>
-        <g class="wave wave-far"><use href="#wave" fill="url(#sea-far)" y="40"/></g>
-        <g class="wave wave-mid"><use href="#wave" fill="url(#sea-mid)" y="115" opacity=".94"/></g>
-        <g class="wave wave-near"><use href="#wave" fill="url(#sea-near)" y="200"/></g>
-      </svg>
-      <div class="hero-glitter">
-        <i style="--x:44%;--y:74%;--d:0s"></i><i style="--x:52%;--y:77%;--d:.7s"></i>
-        <i style="--x:48%;--y:82%;--d:1.4s"></i><i style="--x:57%;--y:73%;--d:2.1s"></i>
-        <i style="--x:41%;--y:87%;--d:.35s"></i><i style="--x:60%;--y:85%;--d:1.05s"></i>
-        <i style="--x:50%;--y:91%;--d:1.75s"></i><i style="--x:36%;--y:79%;--d:2.45s"></i>
-        <i style="--x:65%;--y:78%;--d:.9s"></i><i style="--x:54%;--y:95%;--d:2.8s"></i>
-      </div>
+      <!-- Photo first; the looping film fades in over it once it plays (script below) -->
+      <picture>
+        <source media="(max-width: 768px)" srcset="images/hero-breeze-sm.webp">
+        <img class="hero-photo" src="images/hero-breeze.webp" alt="" fetchpriority="high">
+      </picture>
+      <video class="hero-film" muted loop playsinline preload="none" data-src="images/hero-breeze.mp4"></video>
+      <div class="hero-shade"></div>
       <div class="hero-petals">
         <svg class="petal" style="--top:18%;--size:34px;--dur:26s;--delay:-4s;--rise:-90px" viewBox="0 0 100 100"><use href="#plumeria"/></svg>
         <svg class="petal" style="--top:42%;--size:22px;--dur:32s;--delay:-17s;--rise:-140px" viewBox="0 0 100 100"><use href="#plumeria"/></svg>
@@ -108,6 +95,17 @@
       <p class="hero-line">Natural stone, warm light, and the slow rhythm of the sea, shaped by hand.</p>
       <a href="shop.html" class="btn btn-primary">Shop the Studio</a>
     </div>
+    <script>
+      // Load the sea-breeze film only for visitors who allow motion and aren't saving data.
+      (function () {
+        var v = document.querySelector('.hero-film');
+        var still = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
+        if (!v || still) return;
+        v.addEventListener('playing', function () { v.classList.add('is-playing'); }, { once: true });
+        v.src = v.dataset.src;
+        v.play().catch(function () {}); // autoplay blocked: the photo stays
+      })();
+    </script>
     <a href="#studio" class="hero-scroll" aria-label="Scroll to the studio"><span></span></a>
   </section>
 
