@@ -59,15 +59,39 @@
 
   <!-- ── Hero ── -->
   <section class="hero">
-    <div class="container">
+    <!-- Golden-hour scene: sea-breeze film and light shade (decorative) -->
+    <div class="hero-scene" aria-hidden="true">
+      <!-- Photo first; the looping film fades in over it once it plays (script below) -->
+      <picture>
+        <source media="(max-width: 768px)" srcset="images/hero-breeze-sm.webp">
+        <img class="hero-photo" src="images/hero-breeze.webp" alt="" fetchpriority="high">
+      </picture>
+      <video class="hero-film" muted loop playsinline preload="none" data-src="images/hero-breeze.mp4"></video>
+      <div class="hero-shade"></div>
+    </div>
+
+    <div class="container hero-content">
       <img src="images/hero-logo.png" alt="Blue Plumeria" class="hero-logo">
       <p class="hero-tagline">Studio Editions</p>
+      <p class="hero-line">Natural stone, warm light, and the slow rhythm of the sea, shaped by hand.</p>
       <a href="shop.html" class="btn btn-primary">Shop the Studio</a>
     </div>
+    <script>
+      // Load the sea-breeze film only for visitors who allow motion and aren't saving data.
+      (function () {
+        var v = document.querySelector('.hero-film');
+        var still = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
+        if (!v || still) return;
+        v.addEventListener('playing', function () { v.classList.add('is-playing'); }, { once: true });
+        v.src = v.dataset.src;
+        v.play().catch(function () {}); // autoplay blocked: the photo stays
+      })();
+    </script>
+    <a href="#studio" class="hero-scroll" aria-label="Scroll to the studio"><span></span></a>
   </section>
 
   <!-- ── About Teaser ── -->
-  <section class="about-teaser section-padding">
+  <section class="about-teaser section-padding" id="studio">
     <div class="container">
       <div class="teaser-grid">
         <img src="images/Silver_plumeria_2.png" alt="Silver plumeria drop earrings resting on olive wood" class="teaser-image reveal" loading="lazy">
