@@ -59,15 +59,60 @@
 
   <!-- ── Hero ── -->
   <section class="hero">
-    <div class="container">
+    <!-- Golden-hour scene: sky, sun, rays, sea, glitter, drifting blossoms (decorative) -->
+    <div class="hero-scene" aria-hidden="true">
+      <svg width="0" height="0" style="position:absolute">
+        <defs>
+          <radialGradient id="petal-fill" cx="50%" cy="50%" r="55%"><stop offset="0" stop-color="#F4C969"/><stop offset=".35" stop-color="#FFF6E6"/><stop offset="1" stop-color="#FFFDF8"/></radialGradient>
+          <symbol id="plumeria" viewBox="0 0 100 100">
+            <g fill="url(#petal-fill)" stroke="rgba(176,141,79,.35)" stroke-width="1">
+              <path id="pl-p" d="M50 50 C 40 30, 42 8, 58 6 C 70 10, 64 34, 50 50 Z"/>
+              <use href="#pl-p" transform="rotate(72 50 50)"/><use href="#pl-p" transform="rotate(144 50 50)"/>
+              <use href="#pl-p" transform="rotate(216 50 50)"/><use href="#pl-p" transform="rotate(288 50 50)"/>
+            </g>
+          </symbol>
+        </defs>
+      </svg>
+      <div class="hero-sun"></div>
+      <div class="hero-rays"></div>
+      <svg class="hero-sea" viewBox="0 0 1440 320" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="sea-far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8D2AE"/><stop offset=".5" stop-color="#A9BCCA"/><stop offset="1" stop-color="#6E8CA6"/></linearGradient>
+          <linearGradient id="sea-mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7C9AB2"/><stop offset="1" stop-color="#47617A"/></linearGradient>
+          <linearGradient id="sea-near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5B7790"/><stop offset="1" stop-color="#22313F"/></linearGradient>
+          <path id="wave" d="M0 40 C 120 10, 240 10, 360 40 S 600 70, 720 40 S 960 10, 1080 40 S 1320 70, 1440 40 S 1680 10, 1800 40 S 2040 70, 2160 40 S 2400 10, 2520 40 S 2760 70, 2880 40 V 320 H 0 Z"/>
+        </defs>
+        <g class="wave wave-far"><use href="#wave" fill="url(#sea-far)" y="40"/></g>
+        <g class="wave wave-mid"><use href="#wave" fill="url(#sea-mid)" y="115" opacity=".94"/></g>
+        <g class="wave wave-near"><use href="#wave" fill="url(#sea-near)" y="200"/></g>
+      </svg>
+      <div class="hero-glitter">
+        <i style="--x:44%;--y:74%;--d:0s"></i><i style="--x:52%;--y:77%;--d:.7s"></i>
+        <i style="--x:48%;--y:82%;--d:1.4s"></i><i style="--x:57%;--y:73%;--d:2.1s"></i>
+        <i style="--x:41%;--y:87%;--d:.35s"></i><i style="--x:60%;--y:85%;--d:1.05s"></i>
+        <i style="--x:50%;--y:91%;--d:1.75s"></i><i style="--x:36%;--y:79%;--d:2.45s"></i>
+        <i style="--x:65%;--y:78%;--d:.9s"></i><i style="--x:54%;--y:95%;--d:2.8s"></i>
+      </div>
+      <div class="hero-petals">
+        <svg class="petal" style="--top:18%;--size:34px;--dur:26s;--delay:-4s;--rise:-90px" viewBox="0 0 100 100"><use href="#plumeria"/></svg>
+        <svg class="petal" style="--top:42%;--size:22px;--dur:32s;--delay:-17s;--rise:-140px" viewBox="0 0 100 100"><use href="#plumeria"/></svg>
+        <svg class="petal" style="--top:8%;--size:18px;--dur:38s;--delay:-28s;--rise:60px" viewBox="0 0 100 100"><use href="#plumeria"/></svg>
+        <svg class="petal" style="--top:56%;--size:28px;--dur:29s;--delay:-10s;--rise:-60px" viewBox="0 0 100 100"><use href="#plumeria"/></svg>
+        <svg class="petal" style="--top:30%;--size:16px;--dur:41s;--delay:-34s;--rise:110px" viewBox="0 0 100 100"><use href="#plumeria"/></svg>
+      </div>
+    </div>
+
+    <div class="container hero-content">
       <img src="images/hero-logo.png" alt="Blue Plumeria" class="hero-logo">
       <p class="hero-tagline">Studio Editions</p>
+      <p class="hero-line">Natural stone, warm light, and the slow rhythm of the sea, shaped by hand.</p>
       <a href="shop.html" class="btn btn-primary">Shop the Studio</a>
     </div>
+    <a href="#studio" class="hero-scroll" aria-label="Scroll to the studio"><span></span></a>
   </section>
 
   <!-- ── About Teaser ── -->
-  <section class="about-teaser section-padding">
+  <section class="about-teaser section-padding" id="studio">
     <div class="container">
       <div class="teaser-grid">
         <img src="images/Silver_plumeria_2.png" alt="Silver plumeria drop earrings resting on olive wood" class="teaser-image reveal" loading="lazy">
