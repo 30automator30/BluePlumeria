@@ -358,7 +358,7 @@ p { text-wrap: pretty; }
 
 /* ── Hero — sea breeze at golden hour ──
    Layers (back → front): the photo, the looping film (fades in once it plays),
-   a shade that keeps text readable, plumeria on the breeze, then the content.
+   a shade that keeps text readable, then the content.
    All decorative layers live in .hero-scene (aria-hidden). */
 .hero {
   position: relative;
@@ -391,24 +391,6 @@ p { text-wrap: pretty; }
     linear-gradient(90deg, rgba(12,22,30,0.62) 0%, rgba(12,22,30,0.38) 34%, rgba(12,22,30,0) 58%),
     linear-gradient(0deg, rgba(12,22,30,0.35) 0%, rgba(12,22,30,0) 30%);
 }
-
-/* Plumeria carried across on the breeze: the span drifts, the svg tumbles in 3D */
-.hero-petals .petal {
-  position: absolute;
-  left: -80px; top: var(--top);
-  width: var(--size); height: var(--size);
-  perspective: 600px;
-  opacity: 0;
-  animation: breeze var(--dur) linear infinite var(--delay);
-}
-.hero-petals .petal svg {
-  display: block;
-  width: 100%; height: 100%;
-  filter: drop-shadow(0 8px 10px rgba(10,18,26,0.32));
-  animation: tumble var(--tumble) ease-in-out infinite alternate;
-}
-.hero-petals .petal.is-far svg { filter: blur(1.2px) drop-shadow(0 6px 8px rgba(10,18,26,0.25)); }
-.hero-petals .petal.is-far { --peak: 0.75; }
 
 /* Content */
 .hero-content {
@@ -459,18 +441,6 @@ p { text-wrap: pretty; }
   animation: scroll-cue 2.6s ease-in-out infinite;
 }
 
-@keyframes breeze {
-  0%   { opacity: 0; transform: translate(0, 0) rotate(0deg); }
-  8%   { opacity: var(--peak, 1); }
-  30%  { transform: translate(32vw, calc(var(--rise) * 0.4 + 30px)) rotate(60deg); }
-  60%  { transform: translate(64vw, calc(var(--rise) * 0.7 - 24px)) rotate(130deg); }
-  92%  { opacity: var(--peak, 1); }
-  100% { opacity: 0; transform: translate(calc(100vw + 160px), var(--rise)) rotate(200deg); }
-}
-@keyframes tumble {
-  from { transform: rotate3d(1, 0.35, 0, -58deg); }
-  to   { transform: rotate3d(1, 0.35, 0, 58deg); }
-}
 @keyframes hero-in {
   from { opacity: 0; transform: translateY(18px); filter: blur(6px); }
   to   { opacity: 1; transform: none; filter: blur(0); }
@@ -1170,7 +1140,6 @@ p { text-wrap: pretty; }
   .section-padding { padding: 3rem 0 3.5rem; }
   .hero { padding: 2.25rem 1.2rem 4.25rem; min-height: 640px; }
   .hero .hero-logo { max-width: 260px; }
-  .hero-petals .petal:nth-child(n+4) { display: none; }
   .product-grid { grid-template-columns: 1fr; gap: 2.5rem; }
   .materials-grid { grid-template-columns: 1fr; }
 }
@@ -1183,9 +1152,9 @@ p { text-wrap: pretty; }
     transition-duration: 0.01ms !important;
   }
   .reveal { opacity: 1; transform: none; }
-  /* Hero holds the still photo: no film, no petals */
+  /* Hero holds the still photo: no film */
   .hero *, .hero *::before { animation: none !important; }
-  .hero-petals, .hero-scroll { display: none; }
+  .hero-scroll { display: none; }
 }
 
 /* ── Shop group headings (tier + collection) ── */
