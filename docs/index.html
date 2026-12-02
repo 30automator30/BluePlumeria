@@ -63,13 +63,24 @@
     <div class="hero-scene" aria-hidden="true">
       <svg width="0" height="0" style="position:absolute">
         <defs>
-          <radialGradient id="petal-fill" cx="50%" cy="50%" r="55%"><stop offset="0" stop-color="#F4C969"/><stop offset=".35" stop-color="#FFF6E6"/><stop offset="1" stop-color="#FFFDF8"/></radialGradient>
-          <symbol id="plumeria" viewBox="0 0 100 100">
-            <g fill="url(#petal-fill)" stroke="rgba(176,141,79,.35)" stroke-width="1">
-              <path id="pl-p" d="M50 50 C 40 30, 42 8, 58 6 C 70 10, 64 34, 50 50 Z"/>
-              <use href="#pl-p" transform="rotate(72 50 50)"/><use href="#pl-p" transform="rotate(144 50 50)"/>
-              <use href="#pl-p" transform="rotate(216 50 50)"/><use href="#pl-p" transform="rotate(288 50 50)"/>
+          <!-- Plumeria: five broad pinwheel petals, golden at the throat. Blue matches the flower in her hair. -->
+          <linearGradient id="pf-blue" x1=".5" y1="1" x2=".5" y2="0"><stop offset="0" stop-color="#F3C04F"/><stop offset=".22" stop-color="#FBEFD2"/><stop offset=".5" stop-color="#BFD5F2"/><stop offset="1" stop-color="#3F78D1"/></linearGradient>
+          <linearGradient id="pf-cream" x1=".5" y1="1" x2=".5" y2="0"><stop offset="0" stop-color="#EDB848"/><stop offset=".3" stop-color="#FFF1CF"/><stop offset="1" stop-color="#FFFCF5"/></linearGradient>
+          <radialGradient id="pf-throat"><stop offset="0" stop-color="#F2B640"/><stop offset=".45" stop-color="#F6C85A" stop-opacity=".55"/><stop offset="1" stop-color="#F6C85A" stop-opacity="0"/></radialGradient>
+          <path id="pl-petal" d="M50 50 C 44 42, 33 30, 35 15 C 37 3, 55 -1, 63 9 C 70 18, 66 32, 56 42 C 53 45, 51 48, 50 50 Z"/>
+          <symbol id="plumeria-blue" viewBox="0 0 100 100">
+            <g fill="url(#pf-blue)" stroke="rgba(40,70,130,.25)" stroke-width=".8">
+              <use href="#pl-petal"/><use href="#pl-petal" transform="rotate(72 50 50)"/><use href="#pl-petal" transform="rotate(144 50 50)"/>
+              <use href="#pl-petal" transform="rotate(216 50 50)"/><use href="#pl-petal" transform="rotate(288 50 50)"/>
             </g>
+            <circle cx="50" cy="50" r="15" fill="url(#pf-throat)"/>
+          </symbol>
+          <symbol id="plumeria-cream" viewBox="0 0 100 100">
+            <g fill="url(#pf-cream)" stroke="rgba(176,141,79,.3)" stroke-width=".8">
+              <use href="#pl-petal"/><use href="#pl-petal" transform="rotate(72 50 50)"/><use href="#pl-petal" transform="rotate(144 50 50)"/>
+              <use href="#pl-petal" transform="rotate(216 50 50)"/><use href="#pl-petal" transform="rotate(288 50 50)"/>
+            </g>
+            <circle cx="50" cy="50" r="15" fill="url(#pf-throat)"/>
           </symbol>
         </defs>
       </svg>
@@ -81,11 +92,10 @@
       <video class="hero-film" muted loop playsinline preload="none" data-src="images/hero-breeze.mp4"></video>
       <div class="hero-shade"></div>
       <div class="hero-petals">
-        <svg class="petal" style="--top:18%;--size:34px;--dur:26s;--delay:-4s;--rise:-90px" viewBox="0 0 100 100"><use href="#plumeria"/></svg>
-        <svg class="petal" style="--top:42%;--size:22px;--dur:32s;--delay:-17s;--rise:-140px" viewBox="0 0 100 100"><use href="#plumeria"/></svg>
-        <svg class="petal" style="--top:8%;--size:18px;--dur:38s;--delay:-28s;--rise:60px" viewBox="0 0 100 100"><use href="#plumeria"/></svg>
-        <svg class="petal" style="--top:56%;--size:28px;--dur:29s;--delay:-10s;--rise:-60px" viewBox="0 0 100 100"><use href="#plumeria"/></svg>
-        <svg class="petal" style="--top:30%;--size:16px;--dur:41s;--delay:-34s;--rise:110px" viewBox="0 0 100 100"><use href="#plumeria"/></svg>
+        <span class="petal" style="--top:20%;--size:58px;--dur:38s;--delay:-6s;--rise:-120px;--tumble:7s"><svg viewBox="0 0 100 100"><use href="#plumeria-blue"/></svg></span>
+        <span class="petal" style="--top:50%;--size:40px;--dur:46s;--delay:-24s;--rise:-80px;--tumble:9s"><svg viewBox="0 0 100 100"><use href="#plumeria-cream"/></svg></span>
+        <span class="petal is-far" style="--top:9%;--size:28px;--dur:56s;--delay:-36s;--rise:70px;--tumble:11s"><svg viewBox="0 0 100 100"><use href="#plumeria-blue"/></svg></span>
+        <span class="petal" style="--top:64%;--size:44px;--dur:42s;--delay:-15s;--rise:-150px;--tumble:8s"><svg viewBox="0 0 100 100"><use href="#plumeria-blue"/></svg></span>
       </div>
     </div>
 
