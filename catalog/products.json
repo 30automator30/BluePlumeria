@@ -287,12 +287,12 @@
       "cartImage": "images/featured/bp-b-003-detail.jpg",
       "images": [
         {
-          "url": "images/featured/bp-b-003-worn.jpg",
-          "alt": "Cream Pearl & Shell Coil Bracelet — worn"
-        },
-        {
           "url": "images/featured/bp-b-003-detail.jpg",
           "alt": "Cream Pearl & Shell Coil Bracelet — detail"
+        },
+        {
+          "url": "images/featured/bp-b-003-worn.jpg",
+          "alt": "Cream Pearl & Shell Coil Bracelet — worn"
         }
       ],
       "available": true,
